@@ -1,0 +1,1914 @@
+/* Общие сбросы и базовые стили */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: #0c0c0c;
+  color: #ffffff;
+  min-height: 100vh;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+/* Стили шапки */
+.header {
+  width: 100%;
+  padding: 20px 40px;
+  background-color: #0c0c0c;
+}
+
+.header-container {
+  max-width: 1440px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Логотип */
+/* Новые стили для фото-логотипа */
+.logo-image-wrapper {
+  display: flex;
+  align-items: center;
+  height: 50px; /* Высота контейнера логотипа, подстройте под макет */
+}
+
+.logo-picture {
+  height: 100%;       /* Картинка займет всю высоту контейнера */
+  width: auto;         /* Ширина подстроится автоматически, чтобы не искажать логотип */
+  object-fit: contain; /* Логотип аккуратно впишется без деформации */
+}
+
+
+
+/* Меню навигации */
+.nav {
+  background-color: #060606;
+  border: 1px solid #1a1a1a;
+  border-radius: 12px;
+  padding: 8px;
+}
+
+.nav-list {
+  list-style: none;
+  display: flex;
+  gap: 4px;
+}
+
+.nav-link {
+  display: block;
+  padding: 12px 24px;
+  border-radius: 8px;
+  color: #999999;
+  font-size: 14px;
+  font-weight: 500;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.nav-link:hover {
+  color: #ffffff;
+}
+
+.nav-link.active {
+  background-color: #1a1a1a;
+  color: #ffffff;
+}
+
+/* Правые кнопки управления */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.action-btn {
+  font-size: 20px;
+  opacity: 0.8;
+  transition: opacity 0.2s ease;
+}
+
+.action-btn:hover {
+  opacity: 1;
+}
+
+/* Стили главного баннера */
+.hero-section {
+  width: 100%;
+  padding: 20px 40px;
+  background-color: #0c0c0c;
+}
+
+.hero-container {
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.hero-banner {
+  position: relative;
+  width: 100%;
+  height: 550px;
+  background: url('image/мстители.jpg') center/cover no-repeat;
+  border: 1px solid #1a1a1a;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  padding-bottom: 40px;
+  overflow: hidden;
+}
+
+/* Затемнение фона для читаемости текста */
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to top, rgba(12, 12, 12, 0.95) 20%, rgba(12, 12, 12, 0.4) 60%, rgba(12, 12, 12, 0.1) 100%);
+  z-index: 1;
+}
+
+/* Блок с текстовым контентом */
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 800px;
+  text-align: center;
+  padding: 0 20px;
+}
+
+.hero-title {
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  letter-spacing: -0.5px;
+}
+
+.hero-description {
+  font-size: 14px;
+  color: #999999;
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
+/* Контейнер для кнопок */
+.hero-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+/* Кнопка Play */
+.btn-play {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px; /* Отступ между картинкой-треугольником и текстом */
+  background-color: #e50914;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 14px 28px;
+  border-radius: 10px;
+  transition: background-color 0.2s ease;
+}
+
+.btn-play:hover {
+  background-color: #ff1e27;
+}
+
+/* Круглые (квадратные со скруглением) кнопки действий */
+.btn-action {
+  width: 52px;
+  height: 52px;
+  background-color: #0c0c0c;
+  border: 1px solid #1a1a1a;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-action:hover {
+  background-color: #1a1a1a;
+  border-color: #333333;
+}
+
+/* Универсальный класс для картинок-иконок внутри кнопок баннера */
+.btn-img-icon {
+  width: 20px;          /* Оптимальный размер иконки внутри кнопки */
+  height: 20px;         /* Фиксированная высота */
+  object-fit: contain;  /* Пропорциональное масштабирование без искажений */
+  display: block;
+}
+
+/* Стрелки слайдера */
+.slider-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  background-color: rgba(12, 12, 12, 0.6);
+  border: 1px solid #1a1a1a;
+  border-radius: 10px;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease;
+}
+
+.slider-arrow:hover {
+  background-color: #1a1a1a;
+}
+
+.arrow-left { left: 40px; }
+.arrow-right { right: 40px; }
+
+/* Точки пагинации (индикаторы) */
+.slider-dots {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  gap: 6px;
+}
+
+.dot {
+  width: 16px;
+  height: 4px;
+  background-color: #333333;
+  border-radius: 2px;
+  transition: background-color 0.2s ease;
+}
+
+.dot.active {
+  background-color: #e50914;
+  width: 24px;
+}
+/* Контейнеры для контентной зоны сайта */
+.movies-content {
+  width: 100%;
+  padding: 40px;
+  background-color: #0c0c0c;
+}
+
+.content-container {
+  max-width: 1440px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 80px; /* Отступ между блоками "Our Genres" и "Popular Top 10" */
+}
+
+/* Общие элементы заголовков блоков */
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 30px;
+}
+
+.title-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Красный бейдж Movies */
+.badge-movies {
+  align-self: flex-start;
+  background-color: #e50914;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 4px;
+}
+
+.section-title {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+/* Блок навигации (стрелки и индикатор) */
+.section-navigation {
+  background-color: #060606;
+  border: 1px solid #1a1a1a;
+  border-radius: 10px;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.nav-arrow {
+  width: 36px;
+  height: 36px;
+  background-color: #0c0c0c;
+  border: 1px solid #1a1a1a;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 14px;
+  transition: background-color 0.2s ease;
+}
+
+.nav-arrow:hover {
+  background-color: #1a1a1a;
+}
+
+.nav-indicators {
+  display: flex;
+  gap: 4px;
+}
+
+.indicator-line {
+  width: 12px;
+  height: 3px;
+  background-color: #333333;
+  border-radius: 2px;
+}
+
+.indicator-line.active {
+  background-color: #e50914;
+  width: 18px;
+}
+
+/* ================= СТИЛИ ДЛЯ OUR GENRES ================= */
+.genres-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr); /* 5 колонок для 5 карточек */
+  gap: 16px;
+}
+
+.genre-card {
+  background-color: #141414;
+  border: 1px solid #1a1a1a;
+  border-radius: 14px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.genre-card:hover {
+  transform: translateY(-4px);
+  border-color: #333333;
+}
+
+/* Сетка из 4 мини-картинок внутри карточки */
+.genre-images-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 6px;
+  aspect-ratio: 1 / 1;
+}
+
+.genre-img-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 8px;
+  background-color: #222222; /* Цвет фона, пока картинка не загружена */
+}
+
+/* Нижняя часть карточки (Текст и стрелка) */
+.genre-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.genre-name {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.genre-arrow {
+  color: #999999;
+  font-size: 16px;
+}
+
+/* ================= СТИЛИ ДЛЯ POPULAR TOP 10 ================= */
+.top-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* 4 колонки, как на макете */
+  gap: 16px;
+}
+
+.top-card {
+  background-color: #141414;
+  border: 1px solid #1a1a1a;
+  border-radius: 14px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.top-card:hover {
+  transform: translateY(-4px);
+  border-color: #333333;
+}
+
+.top-images-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 6px;
+  aspect-ratio: 1 / 1;
+}
+
+/* Оформление нижней части с красным тегом Top 10 */
+.top-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.top-tag {
+  align-self: flex-start;
+  background-color: #e50914;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.2px;
+}
+
+.top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+/* ================= СТИЛИ ДЛЯ БЛОКОВ TRENDING И NEW RELEASES ================= */
+
+/* Универсальная сетка для 5 полноценных постеров фильмов */
+.movies-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr); /* 5 одинаковых колонок */
+  gap: 20px;
+}
+
+/* Общая карточка фильма */
+.movie-card {
+  background-color: #141414;
+  border: 1px solid #1a1a1a;
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.movie-card:hover {
+  transform: translateY(-4px);
+  border-color: #333333;
+}
+
+/* Обертка для картинки, чтобы сохранять пропорции постеров */
+.movie-poster-wrapper {
+  width: 100%;
+  aspect-ratio: 2 / 2.6; /* Задает идеальное вертикальное соотношение сторон для кинопостеров */
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: #222222; /* Цвет заглушки, пока картинка грузится */
+}
+
+.movie-poster {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Нижняя панель с мета-данными для трендов (время и просмотры) */
+.movie-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #0c0c0c;
+  border: 1px solid #1a1a1a;
+  border-radius: 20px;
+  padding: 8px 14px;
+}
+
+.meta-item {
+  font-size: 13px;
+  color: #999999;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 500;
+}
+
+.meta-icon {
+  font-size: 14px;
+  opacity: 0.7;
+}
+
+/* Бейдж с датой выхода для блока New Releases */
+.release-date-badge {
+  background-color: #0c0c0c;
+  border: 1px solid #1a1a1a;
+  border-radius: 20px;
+  padding: 8px 12px;
+  font-size: 12px;
+  color: #999999;
+  text-align: center;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* ================= СТИЛИ ДЛЯ БЛОКА MUST - WATCH MOVIES ================= */
+
+/* Сетка для 4 колонок, как на предоставленном макете */
+.must-watch-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+/* Стилизация блока рейтинга внутри подложки мета-данных */
+.meta-rating {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background-color: #141414;
+  border: 1px solid #1a1a1a;
+  border-radius: 12px;
+  padding: 4px 8px;
+}
+
+/* Красные звездочки рейтинга */
+.stars {
+  color: #e50914;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+}
+
+/* Счетчик просмотров/оценок рядом со звездами */
+.rating-count {
+  font-size: 11px;
+  color: #999999;
+  font-weight: 500;
+  margin-left: 2px;
+}
+/* Дополнительный отступ сверху для визуального отделения нового раздела */
+.separator-top {
+  margin-top: 40px;
+}
+
+/* Контейнер для выравнивания красной плашки */
+.badge-container {
+  width: 100%;
+  display: flex;
+  justify-content: flex-start;
+  margin-bottom: 20px;
+}
+
+/* Красная кнопка-плашка Shows */
+.badge-shows {
+  background-color: #e50914;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 10px 24px;
+  border-radius: 8px;
+  display: inline-block;
+  text-align: center;
+}
+/* ================= СТИЛИ ДЛЯ БЛОКА TRENDING SHOWS NOW ================= */
+
+/* Сетка для 4 колонок под сериалы */
+.shows-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+/* ================= СТИЛИ ДЛЯ БЛОКА START YOUR FREE TRIAL ================= */
+
+.trial-banner {
+  position: relative;
+  width: 100%;
+  min-height: 300px;
+  margin-top: 80px; /* Большой отступ от предыдущей секции */
+  background-color: #0f0f0f;
+  
+  /* === МЕСТО ДЛЯ ФОНОВОГО КОЛЛАЖА === */
+  /* Замените ссылку внутри url('...') на путь к вашему файлу фонового коллажа, например: url('image/trial_bg.jpg') */
+  background: url('https://placehold.co') center/cover no-repeat;
+  
+  border: 1px solid #1a1a1a;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding: 60px;
+}
+
+/* Градиентное затемнение фона: темнее слева (под текстом) и прозрачнее справа */
+.trial-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, rgba(11, 11, 11, 0.95) 30%, rgba(229, 9, 20, 0.2) 100%);
+  z-index: 1;
+}
+
+/* Обертка для контента */
+.trial-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 40px;
+}
+
+/* Текстовый блок */
+.trial-text {
+  max-width: 700px;
+}
+
+.trial-title {
+  font-size: 38px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 14px;
+  letter-spacing: -0.5px;
+}
+
+.trial-description {
+  font-size: 15px;
+  color: #999999;
+  line-height: 1.5;
+}
+
+/* Красная кнопка действия */
+.btn-trial {
+  background-color: #e50914;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 16px 32px;
+  border-radius: 8px;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-trial:hover {
+  background-color: #ff1e27;
+  transform: scale(1.02);
+}
+/* ================= СТИЛИ ДЛЯ БЛОКА SUPPORT PAGE ================= */
+
+.support-section {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr; /* Левая колонка чуть уже правой */
+  gap: 60px;
+  margin-top: 80px;
+  align-items: start;
+}
+
+/* --- ЛЕВАЯ КОЛОНКА --- */
+.support-info {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.support-title {
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.support-description {
+  font-size: 14px;
+  color: #999999;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+/* Сетка постеров 4x2 */
+.support-poster-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  border: 1px solid #1a1a1a;
+  border-radius: 12px;
+  padding: 12px;
+  background-color: #0c0c0c;
+}
+
+.sup-img {
+  width: 100%;
+  aspect-ratio: 2 / 2.8;
+  object-fit: cover;
+  border-radius: 6px;
+  background-color: #1f1f1f;
+}
+
+/* --- ПРАВАЯ КОЛОНКА (ФОРМА) --- */
+.support-form {
+  background-color: #0f0f0f;
+  border: 1px solid #1a1a1a;
+  border-radius: 12px;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Сетка для полей ввода */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.form-group.full-width {
+  grid-column: span 2;
+}
+
+.form-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #ffffff;
+}
+
+/* Стили полей ввода */
+.form-input, .form-textarea {
+  background-color: #141414;
+  border: 1px solid #1a1a1a;
+  border-radius: 8px;
+  padding: 16px;
+  color: #ffffff;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.form-input:focus, .form-textarea:focus {
+  border-color: #333333;
+}
+
+/* Поле телефона с выбором страны */
+.phone-input-wrapper {
+  display: flex;
+  gap: 10px;
+}
+
+.country-select {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #141414;
+  border: 1px solid #1a1a1a;
+  border-radius: 8px;
+  padding: 0 14px;
+  cursor: pointer;
+}
+
+.flag-icon {
+  font-size: 18px;
+}
+
+.select-arrow {
+  font-size: 9px;
+  color: #666666;
+}
+
+.phone-field {
+  flex: 1;
+}
+
+/* Текстовая область */
+.form-textarea {
+  resize: none;
+}
+
+/* --- ФУТЕР ФОРМЫ (ЧЕКБОКС И КНОПКА) --- */
+.form-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.form-checkbox {
+  width: 18px;
+  height: 18px;
+  accent-color: #e50914; /* Окрашивает стандартный чекбокс в красный */
+  cursor: pointer;
+}
+
+.checkbox-text {
+  font-size: 14px;
+  color: #999999;
+}
+
+/* Красная кнопка отправки формы */
+.btn-submit {
+  background-color: #e50914;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 16px 28px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btn-submit:hover {
+  background-color: #ff1e27;
+}
+/* ================= СТИЛИ ДЛЯ БЛОКА FOOTER ================= */
+
+.footer {
+  width: 100%;
+  background-color: #060606;
+  border-top: 1px solid #1a1a1a;
+  padding: 80px 0 30px 0;
+  margin-top: 100px; /* Отступ от контентной зоны сайта */
+}
+
+.footer-container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 50px;
+}
+
+/* Главная сетка ссылок (6 колонок) */
+.footer-main {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 30px;
+}
+
+.footer-column {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.footer-heading {
+  font-size: 16px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.footer-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footer-link {
+  font-size: 14px;
+  color: #999999;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.footer-link:hover {
+  color: #ffffff;
+}
+
+/* Кнопки социальных сетей */
+.social-links {
+  display: flex;
+  gap: 10px;
+}
+
+.social-btn {
+  width: 44px;
+  height: 44px;
+  background-color: #101010;
+  border: 1px solid #1a1a1a;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.social-btn:hover {
+  background-color: #1a1a1a;
+  border-color: #333333;
+}
+
+.social-icon {
+  font-size: 14px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+/* Строка копирайта и условий */
+.footer-bottom {
+  border-top: 1px solid #1a1a1a;
+  padding-top: 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.copyright {
+  font-size: 13px;
+  color: #666666;
+  font-weight: 500;
+}
+
+.legal-links {
+  display: flex;
+  gap: 24px;
+}
+
+.legal-link {
+  font-size: 13px;
+  color: #666666;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.legal-link:hover {
+  color: #ffffff;
+}
+/* Растягиваем первую картинку на 2 колонки в ширину */
+.collage-thumb-wide {
+  grid-column: span 2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Сохраняет пропорции постеров внутри картинки при растяжении */
+}
+/* Кнопки управления в шапке */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 24px; /* Оптимальный отступ между иконками по макету */
+}
+
+.action-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  opacity: 0.8;
+  transition: opacity 0.2s ease;
+}
+
+.action-btn:hover {
+  opacity: 1;
+}
+
+/* Стили для самих изображений иконок */
+.header-icon-img {
+  width: 24px;         /* Задает фиксированную ширину иконки */
+  height: 24px;        /* Задает фиксированную высоту иконки */
+  object-fit: contain; /* Картинка пропорционально вписывается в размеры */
+}
+/* ==========================================================================
+   МОБИЛЬНАЯ АДАПТАЦИЯ (ЭКРАНЫ ДО 768px)
+   ========================================================================== */
+@media (max-width: 768px) {
+  
+  /* 1. Общие отступы по бокам сайта */
+  .header, .hero-section, .movies-content, .footer {
+    padding: 16px; /* Уменьшаем гигантские отступы до аккуратных 16px */
+  }
+  
+  .content-container {
+    gap: 40px; /* Делаем расстояние между секциями плотнее */
+  }
+
+  /* 2. Шапка сайта (Header) */
+  .header-container {
+    flex-wrap: wrap; /* Позволяет меню переноситься, если не влезает */
+    gap: 16px;
+  }
+  
+  .nav {
+    order: 3; /* Сдвигает меню на отдельную строчку вниз на мобильных */
+    width: 100%;
+    text-align: center;
+    overflow-x: auto; /* Позволяет скроллить табы меню пальцем вбок */
+    white-space: nowrap;
+  }
+  
+  .nav-list {
+    display: inline-flex;
+    justify-content: flex-start;
+  }
+  
+  .nav-link {
+    padding: 8px 16px; /* Уменьшаем кнопки меню */
+    font-size: 13px;
+  }
+
+  /* 3. Главный баннер (Hero Section) */
+  .hero-banner {
+    height: auto; /* Высота подстраивается под контент */
+    min-height: 400px;
+    padding: 24px 16px;
+    justify-content: flex-end;
+  }
+  
+  .hero-title {
+    font-size: 24px; /* Уменьшаем заголовок Мстителей */
+    margin-bottom: 8px;
+  }
+  
+  .hero-description {
+    font-size: 13px;
+    line-height: 1.4;
+    margin-bottom: 16px;
+  }
+  
+  .hero-controls {
+    flex-wrap: wrap; /* Кнопки Play и Лайк будут аккуратно переноситься */
+    width: 100%;
+    gap: 8px;
+  }
+  
+  .btn-play {
+    width: 100%; /* Кнопка Play Now растягивается на всю ширину для удобства нажатия */
+    justify-content: center;
+  }
+  
+  .btn-action {
+    flex: 1; /* Кнопки-иконки делят нижний ряд поровну */
+    height: 48px;
+  }
+  
+  /* Скрываем стрелки слайдера на мобилках, оставляем только точки */
+  .slider-arrow {
+    display: none; 
+  }
+
+  /* 4. Заголовки блоков и слайдеры */
+  .section-header {
+    flex-direction: column; /* Заголовок и стрелочки теперь друг под другом */
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  
+  .section-navigation {
+    width: 100%;
+    justify-content: space-between; /* Растягиваем стрелочки на ширину экрана */
+  }
+  
+  .section-title {
+    font-size: 20px; /* Чуть уменьшаем заголовки секций */
+  }
+
+  /* 5. Сетки карточек (Самое важное!) */
+  
+  /* Сетка жанров "Our Genres": вместо 5 колонок делаем 2 */
+  .genres-grid {
+    grid-template-columns: repeat(2, 1fr); 
+    gap: 12px;
+  }
+  
+  /* Сетка "Popular Top 10": вместо 4 колонок делаем 2 */
+  .top-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  
+  /* Сетки фильмов и сериалов: вместо 4-5 колонок выстраиваем по 2 в ряд */
+  .movies-grid, .shows-grid, .must-watch-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  
+  .movie-card {
+    padding: 10px; /* Экономим место внутри карточек */
+    gap: 10px;
+  }
+  
+  .movie-meta {
+    padding: 6px 10px;
+    flex-direction: column; /* Иконки времени и сезонов встают друг под друга */
+    align-items: flex-start;
+    gap: 4px;
+    border-radius: 12px;
+  }
+  
+  .meta-item {
+    font-size: 11px;
+  }
+  
+  .meta-rating {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  /* 6. Промо-баннер (Start your free trial) */
+  .trial-banner {
+    padding: 32px 20px;
+    margin-top: 40px;
+    text-align: center;
+  }
+  
+  .trial-content {
+    flex-direction: column; /* Текст сверху, красная кнопка снизу */
+    gap: 20px;
+  }
+  
+  .trial-title {
+    font-size: 26px;
+  }
+  
+  .btn-trial {
+    width: 100%;
+    text-align: center;
+  }
+
+  /* 7. Форма обратной связи (Welcome to our support page!) */
+  .support-section {
+    grid-template-columns: 1fr; /* Перестраиваем форму в одну вертикальную колонку */
+    gap: 40px;
+    margin-top: 40px;
+  }
+  
+  .support-title {
+    font-size: 26px;
+  }
+  
+  .support-poster-grid {
+    grid-template-columns: repeat(4, 1fr); /* Сетка постеров сжимается */
+  }
+  
+  .support-form {
+    padding: 20px;
+  }
+  
+  .form-grid {
+    grid-template-columns: 1fr; /* Поля формы встают строго друг под другом */
+    gap: 16px;
+  }
+  
+  .form-group.full-width {
+    grid-column: span 1;
+  }
+  
+  .form-footer {
+    flex-direction: column; /* Сначала чекбокс согласия, в самом низу — кнопка */
+    align-items: flex-start;
+    gap: 20px;
+  }
+  
+  .btn-submit {
+    width: 100%;
+  }
+
+  /* 8. Подвал сайта (Footer) */
+  .footer {
+    padding: 40px 16px 20px 16px;
+    margin-top: 60px;
+  }
+  
+  .footer-container {
+    gap: 30px;
+  }
+  
+  /* Разворачиваем 6 колонок ссылок футера в компактную сетку 2х3 */
+  .footer-main {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+  
+  .footer-bottom {
+    flex-direction: column; /* Копирайт сверху, ссылки условий снизу */
+    gap: 16px;
+    text-align: center;
+  }
+  
+  .legal-links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+  }
+}
+/* ==========================================================================
+   ИНТЕРАКТИВНЫЕ HOVER-ЭФФЕКТЫ (ЭФФЕКТЫ ПРИ НАВЕДЕНИИ)
+   ========================================================================== */
+
+/* --- ЭФФЕКТ 1: Мягкое увеличение и свечение карточек (Жанры, Топ-10, Фильмы) --- */
+.genre-card, .top-card, .movie-card {
+  /* Плавный переход для трансформации, цвета рамки и тени за 0.3 секунды */
+  transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94), 
+              border-color 0.3s ease, 
+              box-shadow 0.3s ease;
+}
+
+.genre-card:hover, .top-card:hover, .movie-card:hover {
+  transform: translateY(-6px) scale(1.02); /* Карточка плавно приподнимается и слегка увеличивается */
+  border-color: #e50914; /* Рамка окрашивается в фирменный красный цвет */
+  box-shadow: 0 10px 25px rgba(229, 9, 20, 0.15); /* Появляется мягкое неоновое красное свечение */
+}
+
+
+/* --- ЭФФЕКТ 2: Приближение и легкий поворот картинок внутри коллажа/постеров --- */
+.genre-img-thumb, .movie-poster {
+  transition: transform 0.5s ease; /* Более долгий переход для кинематографичного эффекта */
+}
+
+/* Эффект срабатывает на картинке, когда мы наводим курсор на саму КАРТОЧКУ */
+.genre-card:hover .genre-img-thumb, 
+.movie-card:hover .movie-poster {
+  transform: scale(1.08) rotate(1deg); /* Картинка увеличивается внутри своей рамки и едва заметно поворачивается */
+}
+
+
+/* --- ЭФФЕКТ 3: Пульсация и инверсия цвета для главных кнопок (Play Now, Свободный триал, Отправка формы) --- */
+.btn-play, .btn-trial, .btn-submit {
+  transition: background-color 0.3s ease, 
+              transform 0.2s ease, 
+              box-shadow 0.3s ease;
+}
+
+.btn-play:hover, .btn-trial:hover, .btn-submit:hover {
+  background-color: #ff1e27; /* Цвет становится чуть ярче */
+  transform: scale(1.04); /* Кнопка слегка раздувается под курсором */
+  box-shadow: 0 0 20px rgba(255, 30, 39, 0.6); /* Мощное акцентное свечение кнопки */
+}
+
+.btn-play:active, .btn-trial:active, .btn-submit:active {
+  transform: scale(0.98); /* Эффект «вдавленной кнопки» в момент самого клика мыши */
+}
+
+
+/* --- ЭФФЕКТ 4: Элегантное подчеркивание и смещение для текстовых ссылок меню и футера --- */
+.nav-link, .footer-link, .legal-link {
+  position: relative;
+  transition: color 0.2s ease, transform 0.2s ease;
+  display: inline-block;
+}
+
+.nav-link:hover, .footer-link:hover, .legal-link:hover {
+  color: #ffffff; /* Текст становится чисто белым */
+  transform: translateX(3px); /* Ссылка плавно сдвигается вправо на 3 пикселя */
+}
+
+/* Создаем красивую красную линию под ссылкой навигации при наведении */
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: #e50914;
+  transition: width 0.3s ease; /* Линия будет выезжать слева направо */
+}
+
+.nav-link:hover::after {
+  width: 100%; /* Линия растягивается на всю ширину текста */
+}
+/* ==========================================================================
+   ОФОРМЛЕНИЕ ГИПЕРССЫЛОК (STYLE GUIDE)
+   ========================================================================== */
+
+/* --- 1. Главное навигационное меню (Шапка сайта) --- */
+.nav-link {
+  color: #999999;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: transparent; /* В обычном состоянии линия скрыта */
+  text-underline-offset: 6px;         /* Отступ линии вниз от текста */
+  text-decoration-thickness: 2px;     /* Толщина линии */
+  transition: color 0.25s ease, text-decoration-color 0.25s ease;
+}
+
+/* Состояние при наведении на пункт меню */
+.nav-link:hover {
+  color: #ffffff;
+  text-decoration-color: #e50914;     /* Плавно появляется фирменное красное подчеркивание */
+}
+
+/* Активное состояние текущей открытой страницы */
+.nav-link.active {
+  color: #ffffff;
+  background-color: #1a1a1a;
+  text-decoration: none;              /* На активной вкладке подчеркивание убираем для чистоты интерфейса */
+}
+
+
+/* --- 2. Информационные ссылки в подвале (Footer Links) --- */
+.footer-link {
+  color: #999999;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+.footer-link:hover {
+  color: #ffffff;
+  text-decoration-color: #ffffff;     /* Мягкое белое подчеркивание в футере */
+}
+
+/* Состояние для уже посещенных ссылок в футере (чтобы пользователь видел, где он уже был) */
+.footer-link:visited {
+  color: #777777;                     /* Текст становится чуть темнее, показывая историю просмотров */
+}
+
+.footer-link:visited:hover {
+  color: #ffffff;                     /* При наведении посещенная ссылка все равно подсвечивается ярким */
+}
+
+
+/* --- 3. Юридические ссылки в самом низу страницы (Legal Links) --- */
+.legal-link {
+  color: #666666;
+  text-decoration: underline;
+  text-decoration-color: rgba(102, 102, 102, 0.4); /* Изначально тонкое полупрозрачное подчеркивание */
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+.legal-link:hover {
+  color: #ffffff;
+  text-decoration-color: #e50914;     /* Красный акцент при наведении на правила/конфиденциальность */
+}
+
+
+/* --- 4. Карточки-ссылки (Жанры и Топ-10) --- */
+/* Карточки оборачивают в себя блоки, поэтому стандартное текстовое подчеркивание для них отключаем */
+.genre-card, .top-card {
+  text-decoration: none; 
+}
+
+/* Вместо этого мы стилизуем стрелочку внутри карточки при наведении */
+.genre-card:hover .genre-arrow,
+.top-card:hover .genre-arrow {
+  color: #e50914;
+  transform: translateX(4px);         /* Стрелочка плавно сдвигается вправо */
+}
+/* ==========================================================================
+   ОФОРМЛЕНИЕ ТЕНЕЙ БЛОКОВ (BOX-SHADOW / INSET)
+   ========================================================================== */
+
+/* --- 1. Внутренние тени для полей ввода формы (Эффект глубины) --- */
+.form-input, .form-textarea {
+  /* box-shadow: [внутрь] [смещение X] [смещение Y] [размытие] [цвет] */
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.8), 
+              0 1px 0 rgba(255, 255, 255, 0.05);
+  /* Первая тень делает поле визуально «вдавленным» вглубь темной панели.
+     Вторая тень создает едва заметный светлый контур снизу для объема. */
+  transition: box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+/* Эффект при клике и фокусе на поле ввода */
+.form-input:focus, .form-textarea:focus {
+  border-color: rgba(229, 9, 20, 0.5);
+  /* При наведении внутреннее темное пространство подсвечивается мягким красным ореолом */
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.9), 
+              0 0 12px rgba(229, 9, 20, 0.2);
+}
+
+
+/* --- 2. Эффект объема для кнопок управления на главном баннере --- */
+.btn-action {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 
+              0 4px 10px rgba(0, 0, 0, 0.4);
+  /* Внутренняя тень сверху имитирует легкий блик света на пластике.
+     Внешняя тень приподнимает кнопку над баннером. */
+}
+
+/* Реалистичный эффект физического нажатия на кнопку */
+.btn-play:active, .btn-action:active, .btn-submit:active {
+  /* Переключаем внешнюю тень на глубокую внутреннюю: кнопка визуально проваливается вниз */
+  box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.7);
+  transform: scale(0.97);
+}
+
+
+/* --- 3. Многослойность для карточек фильмов и сериалов --- */
+.movie-card, .top-card {
+  /* Глубокая темная подложка, чтобы карточки не сливались с основным фоном сайта */
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+}
+
+
+/* --- 4. Фирменное неоновое свечение для активных элементов управления --- */
+/* Активная вкладка в меню навигации */
+.nav-link.active {
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.03),
+              inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+/* Активный индикатор текущего слайда */
+.dot.active, .progress-line.active {
+  /* Яркое красное свечение точки, как на светодиодных панелях макета */
+  box-shadow: 0 0 10px #e50914, 
+              0 0 20px rgba(229, 9, 20, 0.6);
+}
+/* ==========================================================================
+   ОФОРМЛЕНИЕ ГРАДИЕНТОВ (CSS3 GRADIENTS)
+   ========================================================================== */
+
+/* --- 1. Радиальный градиент для фона всей страницы (Эффект кинозала) --- */
+body {
+  /* Перезаписываем обычный плоский цвет фона на объемное свечение.
+     В центре экрана фон будет чуть светлее (глубокий темно-серый), а к краям плавно уходить в абсолютную темноту. */
+  background-image: radial-gradient(circle at center, #141414 0%, #080808 60%, #000000 100%);
+  background-attachment: fixed; /* Фиксируем фон, чтобы градиент красиво оставался на месте при скролле */
+}
+
+
+/* --- 2. Линейный градиент для карточек жанров "Our Genres" --- */
+/* Создаем стильный полупрозрачный темный наплыв снизу вверх, чтобы текст жанра идеально читался */
+.genre-card {
+  position: relative;
+  z-index: 1;
+}
+
+.genre-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  /* Градиент идет снизу (темный 85%) наверх (полностью прозрачный). 
+     pointer-events: none нужен, чтобы сквозь этот слой работали клики по ссылкам. */
+  background: linear-gradient(to top, rgba(11, 11, 11, 0.85) 0%, rgba(11, 11, 11, 0.3) 50%, rgba(11, 11, 11, 0) 100%);
+  border-radius: 16px;
+  z-index: -1;
+  pointer-events: none;
+}
+
+
+/* --- 3. Трехцветный линейный градиент для карточек "Popular Top 10" --- */
+/* Сделаем подложку карточек топ-10 более динамичной с помощью едва заметного диагонального перелива */
+.top-card {
+  background: linear-gradient(135deg, #141414 0%, #1a1a1a 50%, #111111 100%) !important;
+  /* !important гарантирует, что этот градиент перекроет старый плоский фоновый цвет */
+}
+
+
+/* --- 4. Интерактивный градиент-подсветка для главного баннера при наведении --- */
+.hero-banner {
+  transition: box-shadow 0.4s ease;
+}
+
+/* Когда пользователь наводит мышь на главный баннер с Мстителями */
+.hero-banner:hover {
+  /* Создаем эффект, будто экран фильма излучает мягкий свет в темноте */
+  box-shadow: 0 0 40px rgba(229, 9, 20, 0.1),
+              inset 0 0 60px rgba(0, 0, 0, 0.8);
+}
+* ==========================================================================
+   ОФОРМЛЕНИЕ CSS3-ФИЛЬТРОВ (VISUAL EFFECTS)
+   ========================================================================== */
+
+/* --- 1. Эффект «фокуса» для карточек в блоке Трендов и Новинок --- */
+.movies-grid .movie-poster,
+.shows-grid .movie-poster,
+.must-watch-grid .movie-poster {
+  /* В обычном состоянии слегка снижаем насыщенность и контраст, 
+     делая постеры спокойными и встроенными в темный интерфейс */
+  filter: saturate(0.85) contrast(0.95);
+  transition: filter 0.3s ease, transform 0.3s ease;
+}
+
+/* Эффект при наведении на карточку: постер «оживает» */
+.movie-card:hover .movie-poster {
+  /* Возвращаем полную сочную палитру цветов и повышаем четкость (контраст) */
+  filter: saturate(1.1) contrast(1.1);
+}
+
+
+/* --- 2. Кинематографичное размытие (Blur) для фонового коллажа --- */
+.trial-banner {
+  position: relative;
+}
+
+/* Чтобы размыть только фон, не затрагивая читаемость текста поверх него, 
+   мы применим фильтр к фоновому изображению или используем backdrop-filter */
+.trial-overlay {
+  /* Эффект матового стекла (размытие элементов, которые находятся ПОД этим слоем) */
+  backdrop-filter: blur(4px) brightness(0.6);
+  -webkit-backdrop-filter: blur(4px) brightness(0.6); /* Поддержка для Safari */
+}
+
+
+/* --- 3. Драматичный черно-белый эффект для мини-картинок в Жанрах --- */
+.genre-img-thumb {
+  /* По умолчанию делаем мини-постеры почти черно-белыми, чтобы карточка выглядела единым стильным паттерном */
+  filter: grayscale(70%) opacity(0.6);
+  transition: filter 0.4s ease;
+}
+
+/* При наведении на всю карточку жанра */
+.genre-card:hover .genre-img-thumb {
+  /* Картинки плавно обретают 100% цвет и полную яркость */
+  filter: grayscale(0%) opacity(1);
+}
+
+
+/* --- 4. Эффект свечения для кнопок действий при нажатии (Active) --- */
+.btn-play:active, .btn-submit:active {
+  /* Слегка увеличиваем яркость всей кнопки в момент клика, имитируя вспышку света */
+  filter: brightness(1.3);
+}
+
+.action-btn:hover .header-icon-img {
+  /* Если ваши иконки в шапке (лупа и колокольчик) изначально темные, 
+     этот фильтр сделает их идеально белыми при наведении */
+  filter: brightness(0) invert(1);
+}
+/* ==========================================================================
+   ОФОРМЛЕНИЕ CSS3-ТРАНСФОРМАЦИЙ (TRANSFORMATIONS)
+   ========================================================================== */
+
+/* --- 1. Трехмерный поворот карточек жанров и топ-10 при наведении --- */
+.genre-card, .top-card {
+  /* Готовим контейнер карточки к плавной трансформации */
+  transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), 
+              box-shadow 0.4s ease, 
+              border-color 0.4s ease;
+}
+
+.genre-card:hover, .top-card:hover {
+  /* Комбинированная трансформация:
+     - translateY(-8px): приподнимает карточку вверх над плоскостью сайта.
+     - scale(1.03): слегка пропорционально увеличивает карточку в размерах.
+     При этом соседние карточки в сетке Grid остаются строго на своих местах! */
+  transform: translateY(-8px) scale(1.03);
+}
+
+
+/* --- 2. Эффект "живой" иконки-стрелки внутри карточек --- */
+.genre-arrow {
+  display: inline-block; /* Трансформации работают только на блочных или инлайн-блочных элементах */
+  transition: transform 0.3s ease;
+}
+
+/* Когда мы наводим мышь на карточку, стрелка внутри нее трансформируется */
+.genre-card:hover .genre-arrow,
+.top-card:hover .genre-arrow {
+  /* Сдвигает стрелочку вправо на 6 пикселей и слегка масштабирует ее. 
+     Это создает интуитивный визуальный толчок: "Кликни, чтобы перейти" */
+  transform: translateX(6px) scale(1.15);
+}
+
+
+/* --- 3. Поворот и отдаление картинок внутри круглых кнопок --- */
+.btn-action {
+  transition: transform 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.btn-action .btn-img-icon {
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* При наведении на круглые кнопки управления баннера (Плюс, Лайк, Звук) */
+.btn-action:hover {
+  transform: scale(1.08); /* Сама кнопка чуть увеличивается */
+}
+
+.btn-action:hover .btn-img-icon {
+  /* Картинка-иконка внутри кнопки совершает аккуратный поворот на 15 градусов.
+     Для кнопки "Плюс" это создает красивый эффект наклона, превращая ее почти в крестик */
+  transform: rotate(15deg) scale(0.95);
+}
+
+
+/* --- 4. Интерактивная трансформация стрелок слайдера в заголовках --- */
+.nav-arrow {
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+/* Стрелочка "Назад" при наведении сдвигается влево */
+.nav-arrow[aria-label="Назад"]:hover {
+  transform: translateX(-4px);
+}
+
+/* Стрелочка "Вперед" при наведении сдвигается вправо */
+.nav-arrow[aria-label="Вперед"]:hover {
+  transform: translateX(4px);
+}
+/* ==========================================================================
+   CSS3-ПЕРЕХОДЫ И АНИМАЦИЯ (TRANSITIONS & KEYFRAMES)
+   ========================================================================== */
+
+/* --- 1. Сложный плавный переход для всех интерактивных элементов --- */
+/* Вместо стандартного "ease" мы применим функцию "cubic-bezier" (кривая Безье).
+   Она заставляет элементы возвращаться на место с эффектом мягкого демпфирования (как пружина) */
+.btn-play, .btn-trial, .btn-submit, .genre-card, .top-card, .movie-card, .nav-link {
+  transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+
+/* --- 2. Бесконечная анимация пульсации для красного бейджа "Shows" --- */
+.badge-shows {
+  position: relative;
+  /* Имя анимации | Длительность | Функция скорости | Бесконечно */
+  animation: pulseBadge 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulseBadge {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(229, 9, 20, 0.4);
+  }
+  50% {
+    transform: scale(1.03); /* Бейдж плавно и едва заметно увеличивается */
+    box-shadow: 0 0 15px 4px rgba(229, 9, 20, 0.6); /* На пике появляется мягкое неоновое свечение */
+  }
+}
+
+
+/* --- 3. Анимация "Мягкого дыхания" (Glow) для главного баннера Мстителей --- */
+.hero-banner {
+  animation: ambientGlow 8s ease-in-out infinite;
+}
+
+@keyframes ambientGlow {
+  0%, 100% {
+    box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.9),
+                0 10px 30px rgba(0, 0, 0, 0.5);
+  }
+  50% {
+    /* Каждые 4 секунды баннер испускает очень мягкое красное свечение в темноте кинозала */
+    box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.8),
+                0 15px 40px rgba(229, 9, 20, 0.08);
+  }
+}
+
+
+/* --- 4. Привлекающая внимание микро-анимация для стрелок навигации слайдеров --- */
+/* Когда мы наводим мышь на блок заголовка, стрелочки слайдера начинают совершать легкие манящие покачивания */
+.section-block:hover .nav-arrow[aria-label="Вперед"] {
+  animation: hintArrowRight 1.5s ease-in-out infinite;
+}
+
+@keyframes hintArrowRight {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(4px); } /* Стрелочка автоматически подталкивает пользователя проскроллить вправо */
+}
+
+
+/* --- 5. Эффект плавного появления контента при загрузке страницы (Fade-In) --- */
+.main-container {
+  animation: fadeInPage 1s cubic-bezier(0.215, 0.610, 0.355, 1) forwards;
+  opacity: 0; /* Изначально контент скрыт, чтобы плавно проявиться */
+}
+
+@keyframes fadeInPage {
+  0% {
+    opacity: 0;
+    transform: translateY(20px); /* Страница мягко поднимается снизу вверх */
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* ==========================================================================
+   ОФОРМЛЕНИЕ ДЕКОРАТИВНЫХ ЭЛЕМЕНТОВ (DECORATIVE IMAGES & GRAPHICS)
+   ========================================================================== */
+
+/* --- 1. Стилизация значков-иконок внутри мета-данных фильмов и сериалов --- */
+/* Заменяем стандартные текстовые эмодзи на кастомные графические значки */
+.meta-icon {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  font-size: 0; /* Скрываем текстовый эмодзи-заглушку в HTML */
+  vertical-align: middle;
+}
+
+/* Декоративная иконка часов (Время) */
+.meta-item:first-child .meta-icon {
+  /* Замените на путь к вашей иконке часов, например: url('image/icon-clock.svg') */
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://w3.org" fill="none" viewBox="0 0 24 24" stroke="%23999999"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>');
+}
+
+/* Декоративная иконка папки/просмотров (Сезоны / Глаз) */
+.meta-item:last-child .meta-icon {
+  /* Замените на путь к вашей иконке папки/глаза, например: url('image/icon-folder.svg') */
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://w3.org" fill="none" viewBox="0 0 24 24" stroke="%23999999"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 19a2 2 0 01-2-2V7a2 2 0 012-2h4l2 2h4a2 2 0 012 2v1M5 19h14a2 2 0 002-2v-5a2 2 0 00-2-2H9l-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>');
+}
+
+
+/* --- 2. Фирменные маркеры для списков в футере --- */
+/* Вместо стандартных круглых точек добавляем стильные аккуратные красные черточки */
+.footer-list {
+  list-style: none; /* Отключаем дефолтные маркеры браузера */
+}
+
+.footer-list li {
+  position: relative;
+  padding-left: 14px; /* Освобождаем место под кастомный маркер */
+}
+
+.footer-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 6px;
+  height: 2px;
+  background-color: #e50914; /* Фирменный красный маркер */
+  border-radius: 1px;
+  opacity: 0.5;
+  transition: opacity 0.2s ease, width 0.2s ease;
+}
+
+/* Интерактивный эффект: при наведении на ссылку маркер становится ярче и длиннее */
+.footer-list li:hover::before {
+  opacity: 1;
+  width: 10px;
+}
+
+
+/* --- 3. Высокотехнологичные декоративные разделители блоков (Separators) --- */
+/* Заменяем скучные плоские линии на градиентные треки, которые мягко растворяются по краям */
+.footer-bottom, .separator-top {
+  border: none; /* Сбрасываем старую сплошную рамку */
+  position: relative;
+}
+
+.footer-bottom::before, .separator-top::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  /* Линия плавно появляется из прозрачности, переходит в темно-серый цвет по центру и снова исчезает */
+  background: linear-gradient(90deg, rgba(26, 26, 26, 0) 0%, rgba(38, 38, 38, 1) 50%, rgba(26, 26, 26, 0) 100%);
+}
+
+
+/* --- 4. Декоративные точки пагинации (Индикаторы слайдов) --- */
+/* Придаем точкам под баннерами законченный вид глянцевых стеклянных кнопок */
+.dot, .progress-line {
+  background-color: #262626;
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.5);
+}
+/* ==========================================================================
+   ДИНАМИЧЕСКИЙ 3D-ЭФФЕКТ (CSS3 3D TRANSFORMS)
+   ========================================================================== */
+
+/* --- 1. Подготовка родительских контейнеров к 3D-пространству --- */
+.genres-grid, .top-grid, .movies-grid, .shows-grid, .must-watch-grid {
+  /* Задает глубину сцены. Чем меньше значение, тем агрессивнее 3D-эффект */
+  perspective: 1000px;
+  /* Сохраняет 3D-пространство для всех дочерних элементов */
+  transform-style: preserve-3d;
+}
+
+/* --- 2. Настройка трехмерного поведения карточек контента --- */
+.genre-card, .top-card, .movie-card {
+  position: relative;
+  /* Плавный переход для возврата в исходное состояние */
+  transition: transform 0.5s cubic-bezier(0.25, 0.8, 0.25, 1), 
+              box-shadow 0.5s ease, 
+              border-color 0.5s ease;
+  transform-style: preserve-3d;
+  will-change: transform; /* Оптимизирует рендеринг через видеокарту (GPU) */
+}
+
+/* --- 3. Интерактивный 3D-эффект наклона при наведении --- */
+/* Для создания полноценного интерактивного 3D без JavaScript, мы применим легкий кинематографичный наклон по двум осям и выдвижение вперед к пользователю */
+.genre-card:hover, .top-card:hover, .movie-card:hover {
+  border-color: rgba(229, 9, 20, 0.4);
+  
+  /* Комбинированная 3D-трансформация:
+     - translateZ(30px): карточка физически «вылетает» вперед из экрана на 30 пикселей ближе к глазам.
+     - rotateX(4deg) и rotateY(-4deg): аккуратно наклоняют карточку по диагонали.
+     - translateY(-5px): приподнимает ее вверх. */
+  transform: translateY(-5px) translateZ(30px) rotateX(4deg) rotateY(-4deg);
+  
+  /* Увеличиваем тень и смещаем её ниже, подчеркивая, что блок оторвался от поверхности сайта */
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7), 
+              0 15px 30px rgba(229, 9, 20, 0.15);
+}
+
+/* --- 4. Эффект истинного 3D-параллакса для внутренних элементов --- */
+/* Чтобы эффект выглядел глубоким, внутренние элементы карточки должны двигаться с разной скоростью. 
+   Мы заставим постеры внутри карточки уходить еще глубже, а текст — вылетать вперед. */
+
+.genre-images-grid, .movie-poster-wrapper, .top-images-grid {
+  transition: transform 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+  /* Слегка утапливаем постер назад в глубь карточки */
+  transform: translateZ(10px); 
+}
+
+.genre-footer, .movie-meta, .top-footer {
+  transition: transform 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+  /* Выталкиваем текстовую панель еще ближе к пользователю */
+  transform: translateZ(40px);
+}
+
+/* Усиливаем эффект смещения слоев при наведении на карточку */
+.genre-card:hover .genre-images-grid,
+.movie-card:hover .movie-poster-wrapper,
+.top-card:hover .top-images-grid {
+  transform: scale(1.02) translateZ(15px);
+}
+
+.genre-card:hover .genre-footer,
+.movie-card:hover .movie-meta,
+.top-card:hover .top-footer {
+  transform: translateZ(50px);
+}
+
+/* Дополнительная мини-оптимизация для совсем узких экранов (до 400px) */
+@media (max-width: 400px) {
+  .genres-grid, .top-grid, .movies-grid, .shows-grid, .must-watch-grid {
+    grid-template-columns: 1fr; /* Сверхкомпактный вид: карточки идут строго по одной в ряд */
+  }
+}
+/* Стили для Гостевой книги */
+#guestbook .genre-card {
+    height: auto;
+    min-height: 150px;
+    align-items: flex-start;
+    text-align: left;
+}
+
+#guestbook .genre-footer {
+    width: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+}
+
+#guestbook .review-date {
+    font-size: 12px;
+    color: #666;
+}
+
+#guestbook .review-text {
+    font-size: 14px;
+    color: #ccc;
+    line-height: 1.5;
+    margin-top: 10px;
+}
